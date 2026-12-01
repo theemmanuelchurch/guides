@@ -523,14 +523,26 @@ S.lightsOff=()=>{
   let s=breakerPanel(8,8,'off');
   s+=tx(113,256,'Closet breakers: off',{size:10,w:700});
   const t=7;
-  s+=`<g transform="translate(12 0)"><rect x="226" y="46" width="150" height="150" rx="10" fill="#f6f4ef" stroke="${L}" stroke-width="1.5"/>`+tx(301,66,'WALL PANEL',{size:8,w:800,ls:'.14em'});
-  ['HOUSE','STAGE','AISLE'].forEach((n,i)=>{const y=80+i*36;
-    s+=`<rect x="246" y="${y}" width="110" height="26" rx="5" fill="#fff" stroke="${F2}"/>`+tx(258,y+17,n,{size:9.5,w:700,anchor:'start'});
-    s+=`<rect x="320" y="${y+5}" width="28" height="16" rx="8" fill="#c9d0d9"/><rect x="320" y="${y+5}" width="28" height="16" rx="8" fill="${G}"${k('off2',t,i*.25)}/>`;
-    s+=`<g transform="translate(12 0)"><circle${k('mv2',t,i*.25,'--dx:-12px')} cx="328" cy="${y+13}" r="6" fill="#fff"/></g>`;
-  });
-  s+=`<rect x="240" y="76" width="122" height="34" rx="7" fill="none" stroke="${B}" stroke-width="2.5"${k('pulse',1.4)}/>`;
-  s+=tx(301,222,'House lights: off',{size:10,w:700})+`</g>`;
+  // keypad wall station: beige plate, 8 presets with LEDs, OFF below, clear flip cover
+  s+=`<rect x="232" y="0" width="168" height="260" fill="#d8ccb4"/>`;
+  s+=tx(314,16,'WALL PANEL',{size:8,w:800,ls:'.14em',fill:'#5b4f3a'});
+  s+=`<rect x="248" y="26" width="132" height="222" rx="12" fill="#ffffff" opacity=".28" stroke="#aeb8c4" stroke-width="1.5"/>`;
+  s+=`<rect x="262" y="44" width="104" height="194" rx="6" fill="#e9e6df" stroke="#c4bdb0"/>`;
+  s+=`<rect x="301" y="56" width="26" height="176" rx="3" fill="#c9b783"/><circle cx="314" cy="63" r="3" fill="#8e8466"/><circle cx="314" cy="225" r="3" fill="#8e8466"/>`;
+  s+=`<rect x="278" y="72" width="72" height="146" rx="3" fill="#cdbb86" stroke="#a8986a"/>`;
+  [[283,77],[345,77],[283,213],[345,213]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#2b2f36"/>`);
+  for(let i=0;i<4;i++){const y=84+i*28;
+    s+=`<rect x="285" y="${y}" width="6" height="18" rx="1" fill="#1f3a26"/><rect x="337" y="${y}" width="6" height="18" rx="1" fill="#1f3a26"/>`;
+    s+=`<rect x="295" y="${y-1}" width="17" height="20" rx="2" fill="#1d2025"/><rect x="316" y="${y-1}" width="17" height="20" rx="2" fill="#1d2025"/>`;
+    s+=tx(288,y+26,String(i+1),{size:6.5,w:800,fill:'#222'})+tx(340,y+26,String(i+5),{size:6.5,w:800,fill:'#222'});
+  }
+  s+=`<rect x="285" y="84" width="6" height="18" rx="1" fill="${G}"${k('off2',t,0)}/>`;
+  s+=`<rect x="285" y="84" width="6" height="18" rx="1" fill="none" stroke="${G}" stroke-width="3" opacity=".35"${k('off2',t,0)}/>`;
+  s+=`<rect x="306" y="191" width="16" height="5" rx="1" fill="#4a1d1a"/><rect x="306" y="191" width="16" height="5" rx="1" fill="${R}"${k('on2',t,0)}/>`;
+  s+=`<rect x="306" y="199" width="16" height="17" rx="2" fill="#1d2025"/>`+tx(337,212,'OFF',{size:7,w:800,fill:'#222'});
+  s+=`<rect x="302" y="187" width="24" height="33" rx="4" fill="none" stroke="${B}" stroke-width="2.2"${k('pulse',1.4)}/>`;
+  s+=rip(314,207,t,3.0,12)+hand(316,210,t,3.0,'tap',.7);
+  s+=callout(244,252,'Lift cover · press OFF',O);
   return s;
 };
 /* home tile art */
@@ -560,14 +572,14 @@ const STEPS=[
  {p:'shutdown',scene:'putaway',title:'Cover up and put things away',loc:'Tech booth',lines:['Put the dust cover back on the soundboard.','Put the iPad to sleep.']},
  {p:'shutdown',scene:'powerOff',title:'Turn off the main power',loc:'Equipment rack · tech booth',lines:['Push the MAIN POWER SWITCH to the right again.','It powers down a few things at a time. You’ll hear a click and the rack lights go out.'],wait:'Takes 30 seconds to 1 minute'},
  {p:'shutdown',scene:'projOff',title:'Turn off the projectors',loc:'Remotes on the left wall of the tech booth',lines:['On each remote, press STANDBY two times.','Check the light on each projector. Amber or no light means it’s off.']},
- {p:'shutdown',scene:'lightsOff',title:'Turn off the lights',loc:'Closet breakers & wall panel',lines:['In the closet, flip the same breakers back off: 13–15, 17–19, and 2 through 24.','At a wall panel, turn off the house lights in the worship center before you leave.']},
+ {p:'shutdown',scene:'lightsOff',title:'Turn off the lights',loc:'Closet breakers & wall panel',lines:['In the closet, flip the same breakers back off: 13–15, 17–19, and 2 through 24.','At the wall panel, lift the clear cover and press OFF to turn off the house lights before you leave.']},
 ];
 const PH={setup:{name:'Set up',first:0},slides:{name:'Slides',first:9},shutdown:{name:'Shut down',first:12}};
 
 const screen=document.getElementById('screen');
 let cur=-2; // -2 rooms, -1 worship center menu, STEPS.length = done
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const caps=s=>esc(s).replace(/\b(BACK 1|BACK 2|MID|FRONT|MAIN POWER SWITCH|SCENES|mic1|mic2|MUTE|POWER|LEFT|RIGHT|STANDBY|PROCESSING|SHUT DOWN|YES|HOUSE|OK|0)\b/g,'<b>$1</b>');
+const caps=s=>esc(s).replace(/\b(BACK 1|BACK 2|MID|FRONT|MAIN POWER SWITCH|SCENES|mic1|mic2|MUTE|POWER|LEFT|RIGHT|STANDBY|PROCESSING|SHUT DOWN|YES|HOUSE|OFF|OK|0)\b/g,'<b>$1</b>');
 
 const ICON_ROOMS=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>`;
 const ICON_HOME=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>`;
